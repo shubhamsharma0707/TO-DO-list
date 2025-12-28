@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO list</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="focusOverlay" class="focus-overlay">
+        <div class="focus-content">
+            <h2>FOCUS MODE</h2>
+            <div id="focusTaskDisplay">
+                <h3>No tasks available!</h3>
+            </div>
+            <div class="focus-timer" id="countdown">Time Remaining: --:--</div>
+            <button class="btn-main" onclick="exitFocusMode()">EXIT FOCUS</button>
+            <button class="btn-main btn-check" onclick="completeFocusTask()">COMPLETE TASK</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <button class="btn-history" onclick="openHistory()">HISTORY</button>
+            <h1>TO-DO <span style="color:var(--primary-red)">LIST</span></h1>
+            <p class="subtitle">PRIORITIZE. EXECUTE.</p>
+            <button class="btn-focus" onclick="enterFocusMode()">
+                <i class="fas fa-bullseye"></i> ENTER FOCUS MODE
+            </button>
+        </header>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <div class="fab" onclick="openModal()">+</div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <h2>New Task</h2>
+            
+            <input type="text" id="taskInput" placeholder="Task Objective...">
+            
+            <div class="input-group">
+                <label>Priority:</label>
+                <select id="priorityInput">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Deadline:</label>
+                <input type="datetime-local" id="deadlineInput">
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn-main" onclick="addTask()">CONFIRM</button>
+                <button class="btn-cancel" onclick="closeModal()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historyModalOverlay">
+        <div class="modal-box">
+            <h2>HISTORY</h2>
+            <ul id="historyList" class="history-list"></ul>
+            <div class="modal-buttons">
+                <button class="btn-main" onclick="closeHistory()">CLOSE</button>
+                <button class="btn-cancel" onclick="clearHistory()">CLEAR ALL</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
